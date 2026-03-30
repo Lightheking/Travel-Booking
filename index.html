@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel Agency</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Luxury Travel</h1>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#reservation">Réserver</a></li>
+                    <li><a href="cancel_reservation.php">Annuler</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h2>Découvrez des expériences de voyage exceptionnelles</h2>
+            <p>Des hôtels de luxe et des destinations de rêve sélectionnés pour vous</p>
+            <a href="#destinations" class="btn-primary">Voir nos destinations</a>
+        </div>
+    </section>
+
+    <section id="accueil" class="container">
+        <div class="section-header">
+            <h2>Bienvenue chez Luxury Travel</h2>
+            <p class="subtitle">Votre partenaire pour des voyages inoubliables</p>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">✈️</div>
+                <h3>Destinations Exclusives</h3>
+                <p>Nous sélectionnons uniquement les meilleures destinations à travers le monde.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏨</div>
+                <h3>Hôtels de Luxe</h3>
+                <p>Des établissements 5 étoiles avec un service impeccable et des vues spectaculaires.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛎️</div>
+                <h3>Service Personnalisé</h3>
+                <p>Une équipe dédiée pour répondre à tous vos besoins pendant votre séjour.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations" class="container">
+        <div class="section-header">
+            <h2>Nos Destinations</h2>
+            <p class="subtitle">Des hôtels d'exception dans les plus belles villes du monde</p>
+        </div>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1-J2nxDAPZskbRvHwRdaJWYZVAJA722E.jpeg" alt="Paris Luxury Hotel">
+                </div>
+                <div class="destination-content">
+                    <h3>Paris</h3>
+                    <p class="destination-description">Séjournez dans un hôtel de luxe avec vue sur la Tour Eiffel. Profitez d'un service 5 étoiles au cœur de la ville des lumières.</p>
+                    <div class="destination-meta">
+                        <span class="price">À partir de 350€/nuit</span>
+                        <a href="#reservation" class="btn-secondary" onclick="document.getElementById('hotel').value='paris'">Réserver</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2.jpg-AAIBpMOJuyg5JpdeVm6sIm7ULR9heU.jpeg" alt="Tokyo Luxury Hotel">
+                </div>
+                <div class="destination-content">
+                    <h3>Tokyo</h3>
+                    <p class="destination-description">Une expérience unique dans un hôtel moderne avec une vue panoramique sur la skyline de Tokyo et un service impeccable.</p>
+                    <div class="destination-meta">
+                        <span class="price">À partir de 400€/nuit</span>
+                        <a href="#reservation" class="btn-secondary" onclick="document.getElementById('hotel').value='tokyo'">Réserver</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3.jpg-QQlqaaYXOaYpJ604UWWvG5tAsgwRqJ.jpeg" alt="New York Luxury Hotel">
+                </div>
+                <div class="destination-content">
+                    <h3>New York</h3>
+                    <p class="destination-description">Un hôtel emblématique au cœur de Manhattan avec piscine sur le toit et vue imprenable sur les gratte-ciels de la ville.</p>
+                    <div class="destination-meta">
+                        <span class="price">À partir de 450€/nuit</span>
+                        <a href="#reservation" class="btn-secondary" onclick="document.getElementById('hotel').value='new-york'">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="container">
+        <div class="section-header">
+            <h2>Réserver votre séjour</h2>
+            <p class="subtitle">Vérifiez la disponibilité et réservez en quelques clics</p>
+        </div>
+        <div class="reservation-container">
+            <form action="check_availability.php" method="POST" class="reservation-form">
+                <div class="form-group">
+                    <label for="hotel">Choisissez votre destination</label>
+                    <select id="hotel" name="hotel" required>
+                        <option value="">Sélectionnez un hôtel</option>
+                        <option value="paris">Hôtel Paris</option>
+                        <option value="tokyo">Hôtel Tokyo</option>
+                        <option value="new-york">Hôtel New York</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkin">Date d'arrivée</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkout">Date de départ</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guests">Nombre de personnes</label>
+                        <select id="guests" name="guests" required>
+                            <option value="1">1 personne</option>
+                            <option value="2">2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room">Type de chambre</label>
+                        <select id="room" name="room">
+                            <option value="standard">Chambre Standard</option>
+                            <option value="deluxe">Chambre Deluxe</option>
+                            <option value="suite">Suite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Vérifier la disponibilité</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="section-header">
+            <h2>Contactez-nous</h2>
+            <p class="subtitle">Notre équipe est à votre disposition pour toute question</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Adresse</h3>
+                    <p>Sahloul<br>Sousse</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Téléphone</h3>
+                    <p>+216 98 23 45 67</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>epi.projet7@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Horaires</h3>
+                    <p>Lundi - Vendredi: 9h - 19h<br>Samedi: 10h - 17h</p>
+                </div>
+            </div>
+            <form action="send_email.php" method="POST" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nom</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" name="subject">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Luxury Travel</h3>
+                <p>Votre agence de voyage de luxe depuis 2010</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#reservation">Réserver</a></li>
+                        <li><a href="cancel_reservation.php">Annuler</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Destinations</h4>
+                    <ul>
+                        <li><a href="#destinations">Paris</a></li>
+                        <li><a href="#destinations">Tokyo</a></li>
+                        <li><a href="#destinations">New York</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Conditions générales</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Luxury Travel. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
